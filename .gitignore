@@ -36,3 +36,9 @@ Thumbs.db
 # Fichiers temporaires
 *.tmp
 *.temp
+
+# Réglages locaux de l'assistant (peuvent contenir des secrets)
+.claude/
+
+# Dépôt imbriqué (data-viz-banque-senegal)
+files new/
