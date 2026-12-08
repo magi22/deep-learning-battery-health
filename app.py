@@ -455,7 +455,7 @@ with col_left:
 with col_right:
     st.markdown("**Valeurs manquantes**")
     nan_df = df.isna().sum().rename("Manquantes").reset_index().rename(columns={"index":"Colonne"})
-    st.dataframe(nan_df, use_container_width=True, hide_index=True)
+    st.dataframe(nan_df, width="stretch", hide_index=True)
 
 bins_unique  = cycle_summary["n_bins"].unique().tolist()
 soh_constant = bool((cycle_summary["soh_nunique"] == 1).all())
@@ -473,7 +473,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 with st.expander("Aperçu des 20 premières lignes"):
-    st.dataframe(df.head(20), use_container_width=True)
+    st.dataframe(df.head(20), width="stretch")
 
 # ── SECTION 2 — EXPLORATION ──────────────────────────────────────────────────
 section("Exploration des données", "Étape 2")
@@ -614,7 +614,7 @@ with st.expander("Comparer avec la baseline (moyenne train)"):
         "RMSE": [round(rmse,4), round(baseline_rmse,4)],
         "R²":   [round(r2,4),   round(baseline_r2,4)],
     })
-    st.dataframe(base_df, use_container_width=True, hide_index=True)
+    st.dataframe(base_df, width="stretch", hide_index=True)
 
 st.pyplot(plot_predictions(y_true, y_pred))
 
@@ -667,7 +667,7 @@ with c_dl:
         data=pred_df.to_csv(index=False).encode("utf-8"),
         file_name="predictions_soh_lstm.csv",
         mime="text/csv",
-        use_container_width=True,
+        width="stretch",
     )
 with c_info:
     st.markdown(f"""
