@@ -1,3 +1,4 @@
+import html
 import io
 from pathlib import Path
 
@@ -432,7 +433,7 @@ df = df.copy()
 st.markdown(f"""
 <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;
             padding:10px 16px;font-size:13px;font-weight:600;color:#065f46;margin-bottom:1rem;">
-    ✓ Données chargées — <strong>{dataset_label}</strong>
+    ✓ Données chargées — <strong>{html.escape(dataset_label)}</strong>
 </div>
 """, unsafe_allow_html=True)
 
@@ -503,7 +504,7 @@ for col, label, batteries, color in [
                     padding:14px 16px;border-top:3px solid {color};">
             <div style="font-size:10px;font-weight:800;text-transform:uppercase;
                         letter-spacing:1px;color:{color};margin-bottom:8px;">{label}</div>
-            <div style="font-size:13px;color:#475569;">{', '.join(str(b) for b in batteries)}</div>
+            <div style="font-size:13px;color:#475569;">{html.escape(', '.join(str(b) for b in batteries))}</div>
             <div style="font-size:11px;color:#94a3b8;margin-top:6px;">{len(batteries)} batteries</div>
         </div>
         """, unsafe_allow_html=True)
