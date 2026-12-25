@@ -9,6 +9,8 @@ import streamlit as st
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
+from battery_split import split_batteries
+
 try:
     import tensorflow as tf
     from tensorflow import keras
@@ -214,16 +216,6 @@ def prepare_cycle_summary(df: pd.DataFrame) -> pd.DataFrame:
         .agg(n_bins=("SoH","size"), soh_nunique=("SoH","nunique"), soh=("SoH","first"))
         .reset_index()
     )
-
-
-def split_batteries(df: pd.DataFrame):
-    all_batteries = sorted(df["battery_id"].unique())
-    if len(all_batteries) < 9:
-        raise ValueError("Il faut au moins 9 batteries pour ce split.")
-    test_batteries  = all_batteries[-4:]
-    val_batteries   = all_batteries[-8:-4]
-    train_batteries = all_batteries[:-8]
-    return train_batteries, val_batteries, test_batteries
 
 
 @st.cache_data(max_entries=1)
